@@ -7,18 +7,29 @@ Last updated: 26 December 2026
 | Part | State |
 |---|---|
 | Repository, README and rules | Done |
-| Frappe Helpdesk in Docker | Runs on this PC. Not yet tested from an empty start in one go |
+| Frappe Helpdesk in Docker | Done. Installs from a fresh clone in one go, in about 5 minutes once the images are downloaded |
 | In Progress status and categories | Done, created when the `campus_helpdesk` app is installed |
 | Frappe extension for status and history | Done and tested, including a forced history failure |
-| Python API | Not started |
+| Python API | Done and tested |
 | React interface | Not started |
 | Sample data | Not started |
 | Setup guide, checklist and `AI_USAGE.md` | Not started |
-| Fresh clone test | Not started |
+| Fresh clone test | Passed for Frappe and the API. Repeat it when everything is finished |
 
 ## Next step
 
-Explain the Python API options to Anto and get decision 3 in `DECISIONS.md`. Then build the API in `backend/`.
+1. Anto repeats the API checks by hand at http://localhost:8001/docs. Record the results in `AI_NOTES.md`.
+2. Explain the React options to Anto and get the decision. Do not start React before that.
+
+## Run the API
+
+From the `backend/` folder, with Python 3.12 and `backend/.env` filled in from `.env.example`.
+
+```
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m uvicorn app.main:app --port 8001
+```
 
 ## Run Frappe
 
@@ -48,6 +59,8 @@ Run over HTTP with the API user's key.
 - A request with an outdated status returned 409.
 - The API user could not create a history row directly. It got 403.
 - An unknown ticket returned 404.
+
+The same day, all of this was repeated through the Python API on a fresh clone with an empty database. Missing fields, a bad email, an unknown category, an invalid move, a blank note and a move after Resolved were all rejected. Two resolve requests sent at once gave one 200 and one 409.
 
 ## Findings from the source code
 
