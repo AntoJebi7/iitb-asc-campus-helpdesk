@@ -21,6 +21,20 @@ React in the browser  ->  Python API  ->  Frappe Helpdesk
 - Move a ticket from Open to In Progress to Resolved, with a resolution note required to resolve it
 - View the history of status changes for each ticket
 
+## Versions
+
+| Part | Version | Commit |
+|---|---|---|
+| Frappe Framework | 15.132.1 | `bbf0eab21ae92782fca79434a4aea45627759115` |
+| Frappe Helpdesk | 15.3.1 | `4d85375e4ef6835b54c064d2e5ecef2ab6aa644b` |
+| Telephony, required by Helpdesk | 0.0.1 | `ce3eed5283b4145c4d9fd9e79f3fc24aff0a5896` |
+| Bench image | `frappe/bench:v5.32.0` | |
+| MariaDB | 10.11.20 | |
+| Redis | 7.4 | |
+| Python for the API | 3.12 | |
+
+`frappe/init.sh` checks these commits and stops if a download does not match. The Python packages are pinned in `backend/requirements.txt`.
+
 ## Status
 
-In development. Versions, setup commands and the manual verification checklist will be added as each part is built and checked.
+In development. The Frappe setup and the Python API work. The interface, setup guide and manual verification checklist are next.

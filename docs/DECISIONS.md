@@ -14,7 +14,7 @@ The official Docker script installs whatever is newest that day, so two people c
 
 Suggested by the AI: A.
 
-**Anto chose A on 26 December 2026.** Reason in Anto's own words: not recorded yet.
+**Anto chose A on 26 December 2026.** Reason: Helpdesk and Frappe have matching version-15 branches, so the setup is easier to reproduce than develop.
 
 ### 2. How to save the status and its history together
 
@@ -26,9 +26,7 @@ If the status is saved and the history write then fails, the two disagree. The a
 
 Suggested by the AI: C.
 
-**Anto chose C on 26 December 2026.** Reason in Anto's own words: not recorded yet.
-
-## Waiting for Anto
+**Anto chose C on 26 December 2026.** Reason: status and history must save together or not at all. The built-in log mixes in other field changes.
 
 ### 3. Which Python framework to use for the API
 
@@ -37,3 +35,9 @@ Suggested by the AI: C.
 - **C. Django REST Framework:** complete, but it brings a database layer that this project does not use.
 
 Suggested by the AI: A.
+
+**Anto chose A on 26 December 2026.** Reason: it checks required fields and email format. Its docs page can also show rejected requests in the demo.
+
+## Waiting for Anto
+
+Nothing right now.
