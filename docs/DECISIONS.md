@@ -4,10 +4,6 @@ One entry per decision: the question, the options, the choice and Anto's reason.
 
 ## Decided
 
-None yet.
-
-## Waiting for Anto
-
 ### 1. Which Frappe and Helpdesk versions to run
 
 The official Docker script installs whatever is newest that day, so two people can get different code.
@@ -18,6 +14,26 @@ The official Docker script installs whatever is newest that day, so two people c
 
 Suggested by the AI: A.
 
+**Anto chose A on 26 December 2026.** Reason in Anto's own words: not recorded yet.
+
 ### 2. How to save the status and its history together
 
-To be explained and decided before the Frappe extension is built.
+If the status is saved and the history write then fails, the two disagree. The assignment does not allow that.
+
+- **A. Two separate API calls:** easiest, but a failure in between leaves them inconsistent.
+- **B. Frappe's built-in change log:** saved together with the ticket, but it mixes in every other field change and the note is not stored as part of each status step.
+- **C. Small Frappe app:** one call saves both in one transaction. It means writing and explaining a little Frappe code.
+
+Suggested by the AI: C.
+
+**Anto chose C on 26 December 2026.** Reason in Anto's own words: not recorded yet.
+
+## Waiting for Anto
+
+### 3. Which Python framework to use for the API
+
+- **A. FastAPI:** checks the fields and email format for us and creates a test page at `/docs`.
+- **B. Flask:** small and well known, but the checks are written by hand or need extra packages.
+- **C. Django REST Framework:** complete, but it brings a database layer that this project does not use.
+
+Suggested by the AI: A.
