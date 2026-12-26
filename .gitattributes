@@ -1,4 +1,2 @@
-* text=auto
-
-# Scripts run inside Linux containers, so they need LF endings on Windows too.
-*.sh text eol=lf
+# Use LF everywhere. Scripts run inside Linux containers, even on Windows.
+* text=auto eol=lf
