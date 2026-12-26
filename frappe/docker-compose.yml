@@ -1,0 +1,48 @@
+# Based on the official setup, with every version pinned:
+# https://github.com/frappe/helpdesk/tree/v15.3.1/docker
+name: campus-helpdesk
+
+services:
+  mariadb:
+    image: mariadb:10.11.20
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in frappe/.env}
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:7.4-alpine
+
+  frappe:
+    image: frappe/bench:v5.32.0
+    command: bash /workspace/init.sh
+    working_dir: /home/frappe
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      SHELL: /bin/bash
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in frappe/.env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in frappe/.env}
+    volumes:
+      - .:/workspace:ro
+      - bench-data:/home/frappe/data
+    # Only this computer can reach Frappe.
+    ports:
+      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:9000:9000"
+
+volumes:
+  mariadb-data:
+  bench-data:
