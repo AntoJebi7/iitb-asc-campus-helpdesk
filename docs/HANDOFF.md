@@ -1,6 +1,8 @@
 # Handoff
 
-Last updated: 26 December 2026
+Last updated: 29 December 2026. No code has changed since 26 December.
+
+New here? Read `CONTEXT.md` first. It explains the whole project from zero.
 
 ## Where we are
 
@@ -18,7 +20,7 @@ Last updated: 26 December 2026
 
 ## Next step
 
-1. Anto repeats the API checks by hand at http://localhost:8001/docs. Record the results in `AI_NOTES.md`.
+1. Anto repeats the API checks by hand at http://localhost:8001/docs. Go slowly, starting with the three small tries in `CONTEXT.md`. Record the results in `AI_NOTES.md`.
 2. Explain the React options to Anto and get the decision. Do not start React before that.
 
 ## Run the API
@@ -76,6 +78,7 @@ Read in the Frappe v15 and Helpdesk v15 code.
 
 ## Known traps
 
+- After a PC restart, Docker Desktop may close with an error about `dockerInference`. The fix is in `CONTEXT.md`, under "Start everything again".
 - `init.sh` fails inside the container if Windows gives it CRLF line endings. `.gitattributes` keeps it on LF.
 - Frappe uses ports 8000 and 9000. Run the Python API on another port.
 - The `frappe/bench` image has a newer database client that requires TLS. The local database has none, so `init.sh` turns it off for the client. Without this, creating the site fails.
