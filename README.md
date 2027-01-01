@@ -21,6 +21,12 @@ React in the browser  ->  Python API  ->  Frappe Helpdesk
 - Move a ticket from Open to In Progress to Resolved, with a resolution note required to resolve it
 - View the history of status changes for each ticket
 
+## Documents
+
+- [AI_USAGE.md](AI_USAGE.md): two examples of how AI was used and checked
+- [docs/CONTEXT.md](docs/CONTEXT.md): the project explained from zero
+- [docs/DECISIONS.md](docs/DECISIONS.md): the options and reasons for each design decision
+
 ## Versions
 
 | Part | Version | Commit |

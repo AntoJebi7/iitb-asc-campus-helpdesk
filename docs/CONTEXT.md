@@ -63,6 +63,7 @@ React never opens the record book. It always goes through the clerk. The assignm
 | Python returns only the fields React needs | `backend/app/schemas.py` |
 | Sample data with fictional people | `backend/load_sample_data.py` |
 | Versions, setup, checklist and private access to Frappe | README and the two `.env.example` files |
+| Two AI use examples, with at least one where Anto's judgment changed the outcome | `AI_USAGE.md` |
 
 Out of scope in the assignment, so not built: login, email notifications, SLA setup, public deployment and a separate PostgreSQL database.
 
@@ -142,7 +143,14 @@ Every handled error has the form `{"message": "...", "fields": {"field_name": ".
 
 ## What was tested
 
-An AI assistant ran the API checks on 26 December 2026 and the React checks in a real browser on 1 January 2027. Anto then repeated the failed write, the blank note and the two history rows by hand on 1 January 2027.
+An AI assistant ran the API checks on 26 December 2026 and the React checks in a real browser on 1 January 2027. Anto then tested these by hand:
+
+- A wrong email in the app was refused.
+- Open straight to Resolved, sent from Postman on ticket 0009, returned 409.
+- A blank resolution note was refused.
+- With history saves forced to fail, ticket 0008 stayed In Progress. After the failure was turned off, it resolved and its history had exactly two rows.
+
+All checks together:
 
 - Create, list, both filters, paging, details and history work.
 - Missing fields, a bad email, an unknown category, Open to Resolved, moving backwards, a blank note and a change after Resolved are all rejected.
