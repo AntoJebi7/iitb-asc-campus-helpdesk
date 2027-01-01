@@ -35,7 +35,8 @@ def invalid_request(request: Request, exc: RequestValidationError):
     fields = {}
     for item in exc.errors():
         name = str(item["loc"][-1])
-        if item["type"] in ("missing", "string_too_short"):
+        blank = isinstance(item["input"], str) and not item["input"].strip()
+        if blank or item["type"] == "missing":
             fields[name] = "This field is required."
         elif name == "requester_email":
             fields[name] = "Enter a valid email address."
