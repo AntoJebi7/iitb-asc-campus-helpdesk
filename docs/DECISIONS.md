@@ -38,6 +38,13 @@ Suggested by the AI: A.
 
 **Anto chose A on 26 December 2026.** Reason: it checks required fields and email format. Its docs page can also show rejected requests in the demo.
 
+### 4. React interface
+
+- **Layout:** the list and the ticket side by side or separate pages.
+- **Language:** JavaScript, which has less syntax to explain, or TypeScript, which catches wrong field names early.
+
+**Anto chose TypeScript on 1 January 2027** and asked for the recommended layout, which is the list and the ticket side by side. A status change then shows in both places at once. Reason for TypeScript in Anto's own words: not recorded yet.
+
 ## Waiting for Anto
 
-Nothing right now.
+- Approve or correct the two entries for `AI_USAGE.md`.

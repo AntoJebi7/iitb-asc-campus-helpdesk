@@ -1,6 +1,6 @@
 # Full context: from zero to now
 
-Last updated: 29 December 2026. Work done so far: 26 December 2026.
+Last updated: 1 January 2027, night.
 
 This document explains the whole project to someone who knows nothing about it, whether that is Anto or a new AI agent. Part 1 is in simple words. Part 2 has the technical details.
 
@@ -42,7 +42,7 @@ Think of a college office:
 
 | Part | In the office | Job | State |
 |---|---|---|---|
-| React | The form the student fills in | The screens people see | **Not started** |
+| React | The form the student fills in | The screens people see | **Done** |
 | Python API | The clerk who checks the form | Refuses wrong forms and wrong steps | **Done** |
 | Frappe Helpdesk | The record book | Stores tickets and history | **Done** |
 
@@ -56,7 +56,9 @@ React never opens the record book. It always goes through the clerk. The assignm
 4. **Added "In Progress" and five campus categories.** Helpdesk does not have them by default.
 5. **Built a small Frappe app** that saves the status and its history together. If one fails, neither is saved. This is the hardest requirement in the assignment.
 6. **Built the Python API** that checks every request and refuses wrong ones.
-7. **Tested everything**, first on the normal setup and then on a completely fresh copy.
+7. **Built the React screens** on 1 January: the list, the filters, the form, the details and the history.
+8. **Added six sample tickets** that one command loads.
+9. **Tested everything**, first on the normal setup and then on a completely fresh copy.
 
 ## How much is finished?
 
@@ -65,12 +67,12 @@ React never opens the record book. It always goes through the clerk. The assignm
 | Frappe Helpdesk | Done |
 | Status and history saved together | Done |
 | Python API | Done |
-| React screens | Not started |
-| Sample tickets loader | Not started |
-| Final README with setup steps and checklist | Not started. The README has an overview and versions only |
-| `AI_USAGE.md` | Not started. True notes are in `AI_NOTES.md` |
+| React screens | Done |
+| Sample tickets loader | Done |
+| README with setup steps and checklist | Done |
+| `AI_USAGE.md` | Waiting for Anto to approve the two entries. True notes are in `AI_NOTES.md` |
 | Anto's own checks | Not started |
-| Final fresh clone test and demo practice | Not started |
+| Demo practice | Not started |
 
 ---
 
@@ -86,36 +88,36 @@ React never opens the record book. It always goes through the clerk. The assignm
 
 ## Every requirement and its state
 
-Checked against the assignment document on 29 December 2026.
+Checked against the assignment document on 1 January 2027.
 
 | Requirement | State |
 |---|---|
-| Create a ticket with title, description, category and requester email | API done, screen missing |
+| Create a ticket with title, description, category and requester email | Done |
 | Python checks required fields and email format | Done |
 | New ticket is an HD Ticket with status Open | Done |
-| List newest first, filter by status and category, show details | API done, screens missing |
+| List newest first, filter by status and category, show details | Done |
 | Category maps to Frappe's ticket type | Done |
-| Open, then In Progress, then Resolved | API done, screen missing |
+| Open, then In Progress, then Resolved | Done |
 | In Progress configured in Frappe | Done |
-| In Progress setup documented | Missing in README |
+| In Progress setup documented | Done |
 | Python rejects invalid moves and a blank resolution note | Done |
-| History shows each change, its time and the note | API done, screen missing |
+| History shows each change, its time and the note | Done |
 | History stored in Frappe and consistent if a write fails | Done |
-| Browser requests go only through Python | To be proven with React |
+| Browser requests go only through Python | Done. The browser test saw requests to the React address only |
 | Python returns only the fields React needs | Done |
-| React source code | Missing |
-| Sample data loader with fictional data | Missing |
+| React source code | Done |
+| Sample data loader with fictional data | Done |
 | README: versions | Done |
-| README: setup, run commands, checklist and consistency explanation | Missing |
+| README: setup, run commands, checklist and consistency explanation | Done |
 | Example environment files | Done: `backend/.env.example` and `frappe/.env.example` |
-| Instructions for private access to Frappe | Missing in README |
+| Instructions for private access to Frappe | Done |
 | `AI_USAGE.md` with two short examples, one where Anto's judgment changed the outcome | Missing |
 | Verified from a fresh clone | Frappe and API passed. Repeat at the end |
 | Reviewers have access before the deadline | Missing. The repository is private |
 
 Out of scope, so do not build: login, email notifications, SLA setup, public deployment and a separate PostgreSQL database.
 
-For the example where Anto's judgment changed the outcome: so far Anto chose the option the AI suggested each time. This example must come from a real moment, such as the React decision or something Anto finds while testing. Do not invent one.
+For the example where Anto's judgment changed the outcome: so far Anto chose the option the AI suggested each time. This example must come from a real moment, such as Anto rejecting the first explanations or something Anto finds while testing. Do not invent one.
 
 ## Decisions so far
 
@@ -132,7 +134,7 @@ Two things to settle before `AI_USAGE.md` is written:
 - Anto should say each reason again in their own words and confirm it.
 - Version 16 also has matching branches, so a reviewer may ask why not 16. The facts: version 16 needs Python 3.14 and Node 24 and this assignment needs nothing from it.
 
-Not decided yet: the React setup and look.
+For React, Anto chose TypeScript and the recommended layout: the list and the ticket side by side.
 
 ## What happens when a ticket is resolved
 
@@ -162,6 +164,13 @@ Not decided yet: the React setup and look.
 | `backend/app/frappe.py` | The only Python file that talks to Frappe |
 | `backend/app/text.py` | Converts between plain text and the HTML that Frappe stores |
 | `backend/app/config.py` | Reads `backend/.env` |
+| `backend/load_sample_data.py` | Creates the sample tickets through the API |
+| `frontend/src/api.ts` | Every request React makes, all to Python |
+| `frontend/src/App.tsx` | Holds the filters, the page and which ticket is open |
+| `frontend/src/TicketList.tsx` | The filters and the list |
+| `frontend/src/NewTicketForm.tsx` | The form, with Python's errors next to the fields |
+| `frontend/src/TicketDetails.tsx` | The details, the next status button and the history |
+| `frontend/vite.config.ts` | Passes `/api` requests to Python on port 8001 |
 
 ## The API
 
@@ -189,7 +198,7 @@ Every handled error has the form `{"message": "...", "fields": {"field_name": ".
 
 ## What was tested
 
-All of this was run by the AI on 26 December 2026, on the normal setup and on a fresh clone with an empty database. Anto has not repeated it yet.
+The API checks were run by the AI on 26 December 2026. The React checks were run by the AI in a real browser on 1 January 2027. Anto has not repeated them yet.
 
 - Create, list, both filters, paging, details and history work.
 - Missing fields, a bad email, an unknown category, Open to Resolved, moving backwards, a blank note and a change after Resolved are all rejected.
@@ -220,7 +229,14 @@ cd C:\Users\antoa\Projects\IITBombay\backend
 .venv\Scripts\python -m uvicorn app.main:app --port 8001
 ```
 
-4. Open http://localhost:8001/api/health. It should show `{"api":"ok","frappe":"ok"}`.
+4. Start React in another window:
+
+```powershell
+cd C:\Users\antoa\Projects\IITBombay\frontend
+npm run dev
+```
+
+5. Open http://localhost:5173. If tickets do not load, check http://localhost:8001/api/health. It should show `{"api":"ok","frappe":"ok"}`.
 
 | Page | Address |
 |---|---|
@@ -238,31 +254,15 @@ For a new computer, follow "Run Frappe" and "Run the API" in `HANDOFF.md`.
 Git ignores these, so a new clone does not have them:
 
 - `frappe/.env` and `backend/.env`, with real passwords and the API key. Never commit or print them.
-- The tickets, stored in the Docker volumes `campus-helpdesk_mariadb-data` and `campus-helpdesk_bench-data`. Tickets 0001 to 0005 are a Helpdesk welcome ticket and test tickets.
+- The tickets, stored in the Docker volumes `campus-helpdesk_mariadb-data` and `campus-helpdesk_bench-data`. They were installed again from empty on 1 January and hold a Helpdesk welcome ticket and the six sample tickets.
 - `PLAN.md` and `CLAUDE.local.md`, private notes. Everything needed from them is in this repository.
 
 ## What is left, in order
 
-1. **Anto tries the API**, slowly, with the three tries below.
-2. **React decision.** Explain the options and ask. The AI's early suggestion was React with Vite, which sends `/api` requests to port 8001 so the browser only talks to Python.
-3. **React screens:**
-   - a form to create a ticket, with errors shown next to the fields
-   - a list, newest first, with status and category filters
-   - a details page with the next status button, a note box for resolving and the history
-   - loading, empty and error states
-   - readable near-black text and a layout that works on phones
-4. **Sample data loader**, with fictional tickets in each status, created through the Python API so their history is real.
-5. **README:** setup and run commands, private access to Frappe, the manual checklist and how status and history stay consistent.
-6. **`AI_USAGE.md`:** two short true entries, one programming task and one other task. Each needs a representative prompt, what was accepted, changed or rejected, how it was checked and where it is in the code. Anto approves the text first.
-7. **Final fresh clone test**, following only the README.
-8. **Demo practice.** Then Anto makes the repository public or gives reviewers access. After that, Anto submits the link.
-
-| Day | Aim |
-|---|---|
-| 29 December | Anto tries the API, React decision, start React |
-| 30 December | Finish React and sample data |
-| 31 December | README, `AI_USAGE.md`, fresh clone test |
-| 1 January | Demo practice and submission by the evening |
+1. **Anto approves the two `AI_USAGE.md` entries.** Then write the file.
+2. **Anto does the checklist** in `README.md` by hand, including the failed write.
+3. **Demo practice**, aloud.
+4. **Submit.** Anto makes the repository public or gives reviewers access, then submits the link. One week from 26 December is 2 January 2027.
 
 ### The three small tries for Anto
 

@@ -1,6 +1,6 @@
 # Handoff
 
-Last updated: 29 December 2026. No code has changed since 26 December.
+Last updated: 1 January 2027, night.
 
 New here? Read `CONTEXT.md` first. It explains the whole project from zero.
 
@@ -13,15 +13,17 @@ New here? Read `CONTEXT.md` first. It explains the whole project from zero.
 | In Progress status and categories | Done, created when the `campus_helpdesk` app is installed |
 | Frappe extension for status and history | Done and tested, including a forced history failure |
 | Python API | Done and tested |
-| React interface | Not started |
-| Sample data | Not started |
-| Setup guide, checklist and `AI_USAGE.md` | Not started |
+| React interface | Done and tested in a real browser at 1440px and 375px |
+| Sample data | Done: `backend/load_sample_data.py` |
+| Setup guide and checklist | Done, in `README.md` |
+| `AI_USAGE.md` | Waiting for Anto to approve the two entries |
 | Fresh clone test | Passed for Frappe and the API. Repeat it when everything is finished |
 
 ## Next step
 
-1. Anto repeats the API checks by hand at http://localhost:8001/docs. Go slowly, starting with the three small tries in `CONTEXT.md`. Record the results in `AI_NOTES.md`.
-2. Explain the React options to Anto and get the decision. Do not start React before that.
+1. Anto approves the two entries. Then write `AI_USAGE.md` in the root folder.
+2. Anto goes through the checklist in `README.md` by hand.
+3. Demo practice. Then Anto makes the repository public or gives reviewers access and submits the link. One week from 26 December is 2 January 2027.
 
 ## Run the API
 
@@ -32,6 +34,10 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m uvicorn app.main:app --port 8001
 ```
+
+## Run React
+
+From the `frontend/` folder: `npm ci`, then `npm run dev`. It opens at http://localhost:5173.
 
 ## Run Frappe
 
@@ -77,6 +83,9 @@ Read in the Frappe v15 and Helpdesk v15 code.
 - Telephony is required by Helpdesk and has no release tags, so it needs a pinned commit.
 
 ## Known traps
+
+- On 1 January the Docker data on Anto's PC was empty and the cause was not found. Helpdesk was installed again from empty and a new API key was saved. If it happens again, run `docker compose up -d`, `api_user.create` and the sample loader.
+- Use `127.0.0.1` in `FRAPPE_URL`, not `localhost`. On Windows `localhost` added about two seconds to every request.
 
 - After a PC restart, Docker Desktop may close with an error about `dockerInference`. The fix is in `CONTEXT.md`, under "Start everything again".
 - `init.sh` fails inside the container if Windows gives it CRLF line endings. `.gitattributes` keeps it on LF.
