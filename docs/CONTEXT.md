@@ -1,29 +1,12 @@
-# Full context: from zero to now
+# Project context
 
-Last updated: 1 January 2027, night.
-
-This document explains the whole project to someone who knows nothing about it, whether that is Anto or a new AI agent. Part 1 is in simple words. Part 2 has the technical details.
+This document explains the whole project from zero. Part 1 is in simple words. Part 2 has the technical details. Setup steps are in the [README](../README.md).
 
 ---
 
 # Part 1: the simple version
 
-## What is this internship?
-
-- The Application Software Centre (ASC) at IIT Bombay is hiring 5 Software Developer Interns for one year.
-- Everyone who applied gets the same assignment. Only the best submissions get an offer.
-- There is no offer or shortlist yet. This assignment is the test.
-- The circular says a false statement in the submission can cancel an offer. Everything we write must be true.
-
-| Date | What happened |
-|---|---|
-| 10 December 2026 | IIT Bombay published the circular |
-| 14 December 2026 | Anto applied |
-| 25 December 2026 | Applications closed |
-| 26 December 2026 | The assignment opened, with one week to finish, so about 2 January. Work started the same day |
-| **1 January 2027, evening** | **Our target for submitting** |
-
-## What did they ask for?
+## What did the assignment ask for?
 
 A small campus helpdesk. A student reports a software problem and the support team follows it until it is fixed.
 
@@ -34,107 +17,68 @@ Example:
 3. Support fixes it and writes a note: "Renewed the licence". The status becomes **Resolved**.
 4. The **history** shows each step with its time and the note.
 
-They also ask for a README, an AI usage document and a 20 minute demo where Anto explains the work.
+They also ask for a README, an AI usage document and a demo.
 
 ## What are the three parts?
 
 Think of a college office:
 
-| Part | In the office | Job | State |
-|---|---|---|---|
-| React | The form the student fills in | The screens people see | **Done** |
-| Python API | The clerk who checks the form | Refuses wrong forms and wrong steps | **Done** |
-| Frappe Helpdesk | The record book | Stores tickets and history | **Done** |
+| Part | In the office | Job |
+|---|---|---|
+| React | The form the student fills in | The screens people see |
+| Python API | The clerk who checks the form | Refuses wrong forms and wrong steps |
+| Frappe Helpdesk | The record book | Stores tickets and history |
 
 React never opens the record book. It always goes through the clerk. The assignment requires this.
 
-## What have we done and why?
+## What was built and why?
 
 1. **Read the assignment and studied Frappe Helpdesk**, to know what it already does and what is missing.
-2. **Connected a private GitHub repository**, because the submission is one GitHub link.
-3. **Installed Frappe Helpdesk with fixed versions.** The official script installs whatever is newest that day. Fixed versions give reviewers exactly what we have.
-4. **Added "In Progress" and five campus categories.** Helpdesk does not have them by default.
-5. **Built a small Frappe app** that saves the status and its history together. If one fails, neither is saved. This is the hardest requirement in the assignment.
-6. **Built the Python API** that checks every request and refuses wrong ones.
-7. **Built the React screens** on 1 January: the list, the filters, the form, the details and the history.
-8. **Added six sample tickets** that one command loads.
-9. **Tested everything**, first on the normal setup and then on a completely fresh copy.
-
-## How much is finished?
-
-| Part | State |
-|---|---|
-| Frappe Helpdesk | Done |
-| Status and history saved together | Done |
-| Python API | Done |
-| React screens | Done |
-| Sample tickets loader | Done |
-| README with setup steps and checklist | Done |
-| `AI_USAGE.md` | Waiting for Anto to approve the two entries. True notes are in `AI_NOTES.md` |
-| Anto's own checks | Not started |
-| Demo practice | Not started |
+2. **Installed Frappe Helpdesk with fixed versions.** The official script installs whatever is newest that day. Fixed versions give reviewers the same setup.
+3. **Added "In Progress" and five campus categories.** Helpdesk does not have them by default.
+4. **Built a small Frappe app** that saves the status and its history together. If one fails, neither is saved. This is the hardest requirement in the assignment.
+5. **Built the Python API** that checks every request and refuses wrong ones.
+6. **Built the React screens**: the list, the filters, the form, the details and the history.
+7. **Added six sample tickets** that one command loads.
+8. **Tested everything**, first on the normal setup and then on a fresh clone.
 
 ---
 
 # Part 2: the details
 
-## How to work with Anto
+## Every requirement and where it is met
 
-- Anto must explain this project in a demo, so understanding matters as much as working code.
-- **Start from the simple version above.** Take one small step at a time with an everyday example. Do not send long lists of technical steps.
-- Anto may write in Tamil. Reply in simple English.
-- Before each design decision, explain the options and ask. Build only after the answer.
-- The full rules are in `AGENTS.md`.
-
-## Every requirement and its state
-
-Checked against the assignment document on 1 January 2027.
-
-| Requirement | State |
+| Requirement | Where |
 |---|---|
-| Create a ticket with title, description, category and requester email | Done |
-| Python checks required fields and email format | Done |
-| New ticket is an HD Ticket with status Open | Done |
-| List newest first, filter by status and category, show details | Done |
-| Category maps to Frappe's ticket type | Done |
-| Open, then In Progress, then Resolved | Done |
-| In Progress configured in Frappe | Done |
-| In Progress setup documented | Done |
-| Python rejects invalid moves and a blank resolution note | Done |
-| History shows each change, its time and the note | Done |
-| History stored in Frappe and consistent if a write fails | Done |
-| Browser requests go only through Python | Done. The browser test saw requests to the React address only |
-| Python returns only the fields React needs | Done |
-| React source code | Done |
-| Sample data loader with fictional data | Done |
-| README: versions | Done |
-| README: setup, run commands, checklist and consistency explanation | Done |
-| Example environment files | Done: `backend/.env.example` and `frappe/.env.example` |
-| Instructions for private access to Frappe | Done |
-| `AI_USAGE.md` with two short examples, one where Anto's judgment changed the outcome | Missing |
-| Verified from a fresh clone | Frappe and API passed. Repeat at the end |
-| Reviewers have access before the deadline | Missing. The repository is private |
+| Create a ticket with title, description, category and requester email | `NewTicketForm.tsx`, `POST /api/tickets` |
+| Python checks required fields and email format | `backend/app/schemas.py` |
+| New ticket is an HD Ticket with status Open | `backend/app/frappe.py` |
+| List newest first, filter by status and category, show details | `TicketList.tsx`, `TicketDetails.tsx`, `GET /api/tickets` |
+| Category maps to Frappe's ticket type | `backend/app/frappe.py` |
+| In Progress configured in Frappe and documented | `install.py`, README |
+| Python rejects invalid moves and a blank resolution note | `backend/app/workflow.py` |
+| History shows each change, its time and the note | `TicketDetails.tsx`, `GET /api/tickets/{id}/history` |
+| History stored in Frappe and consistent if a write fails | `api.py` in the Frappe app |
+| Browser requests go only through Python | `frontend/src/api.ts`, `frontend/vite.config.ts` |
+| Python returns only the fields React needs | `backend/app/schemas.py` |
+| Sample data with fictional people | `backend/load_sample_data.py` |
+| Versions, setup, checklist and private access to Frappe | README and the two `.env.example` files |
 
-Out of scope, so do not build: login, email notifications, SLA setup, public deployment and a separate PostgreSQL database.
+Out of scope in the assignment, so not built: login, email notifications, SLA setup, public deployment and a separate PostgreSQL database.
 
-For the example where Anto's judgment changed the outcome: so far Anto chose the option the AI suggested each time. This example must come from a real moment, such as Anto rejecting the first explanations or something Anto finds while testing. Do not invent one.
+## Decisions
 
-## Decisions so far
-
-Full options are in `DECISIONS.md`.
+The options for each one are in [DECISIONS.md](DECISIONS.md).
 
 | Decision | Choice | Reason |
 |---|---|---|
 | Versions | Frappe 15.132.1 and Helpdesk 15.3.1, pinned | Matching version-15 branches are easier to reproduce than develop |
 | Saving status and history | Small Frappe app | They must save together or not at all. The built-in log mixes in other field changes |
 | Python framework | FastAPI | It checks required fields and email format. Its docs page can show rejected requests |
+| React code | TypeScript | Already used at work with Next.js and NestJS, so it is easy to read and explain |
+| React layout | List and ticket side by side | A status change shows in both places at once |
 
-Two things to settle before `AI_USAGE.md` is written:
-
-- Anto should say each reason again in their own words and confirm it.
-- Version 16 also has matching branches, so a reviewer may ask why not 16. The facts: version 16 needs Python 3.14 and Node 24 and this assignment needs nothing from it.
-
-For React, Anto chose TypeScript and the recommended layout: the list and the ticket side by side.
+Version 16 of Frappe and Helpdesk was also available. It needs Python 3.14 and Node 24 and this project needs nothing from it.
 
 ## What happens when a ticket is resolved
 
@@ -198,7 +142,7 @@ Every handled error has the form `{"message": "...", "fields": {"field_name": ".
 
 ## What was tested
 
-The API checks were run by the AI on 26 December 2026. The React checks were run by the AI in a real browser on 1 January 2027. Anto has not repeated them yet.
+An AI assistant ran the API checks on 26 December 2026 and the React checks in a real browser on 1 January 2027. Anto then repeated the failed write, the blank note and the two history rows by hand on 1 January 2027.
 
 - Create, list, both filters, paging, details and history work.
 - Missing fields, a bad email, an unknown category, Open to Resolved, moving backwards, a blank note and a change after Resolved are all rejected.
@@ -206,100 +150,14 @@ The API checks were run by the AI on 26 December 2026. The React checks were run
 - Two resolve requests at the same moment gave one success and one refusal.
 - The API user cannot add a history row directly.
 - With Frappe stopped, the API answered 502 with a clear message.
-- The fresh install took about 5 minutes with the Docker images already downloaded. A first download takes longer.
+- A fresh clone was installed and passed the same browser checks. Frappe was installed twice from an empty database. It took about 5 minutes with the Docker images already downloaded and about 15 minutes with the download.
 
 There are no automated tests. The assignment says manual verification is enough.
 
-## Start everything again
+## Known limits and traps
 
-After a restart of the PC, Docker and the API are off. On Anto's PC the project is in `C:\Users\antoa\Projects\IITBombay` and is already installed.
-
-1. Open Docker Desktop and wait until it says it is running.
-2. Start Helpdesk:
-
-```powershell
-cd C:\Users\antoa\Projects\IITBombay\frappe
-docker compose up -d
-```
-
-3. Start the API and leave that window open:
-
-```powershell
-cd C:\Users\antoa\Projects\IITBombay\backend
-.venv\Scripts\python -m uvicorn app.main:app --port 8001
-```
-
-4. Start React in another window:
-
-```powershell
-cd C:\Users\antoa\Projects\IITBombay\frontend
-npm run dev
-```
-
-5. Open http://localhost:5173. If tickets do not load, check http://localhost:8001/api/health. It should show `{"api":"ok","frappe":"ok"}`.
-
-| Page | Address |
-|---|---|
-| API test page | http://localhost:8001/docs |
-| Helpdesk | http://helpdesk.localhost:8000/helpdesk, user `Administrator`, password is `ADMIN_PASSWORD` in `frappe/.env` |
-
-For a new computer, follow "Run Frappe" and "Run the API" in `HANDOFF.md`.
-
-**If Docker Desktop shows an error about `dockerInference` and closes:** leftover files block it. Rename the folder `C:\Users\antoa\AppData\Local\Docker\run` to another name and open Docker Desktop again. Do not choose "Reset to factory defaults", because that deletes all Docker data on the PC.
-
-**Never run `docker compose down -v`** on the normal setup. It deletes the tickets.
-
-## Things that exist only on Anto's PC
-
-Git ignores these, so a new clone does not have them:
-
-- `frappe/.env` and `backend/.env`, with real passwords and the API key. Never commit or print them.
-- The tickets, stored in the Docker volumes `campus-helpdesk_mariadb-data` and `campus-helpdesk_bench-data`. They were installed again from empty on 1 January and hold a Helpdesk welcome ticket and the six sample tickets.
-- `PLAN.md` and `CLAUDE.local.md`, private notes. Everything needed from them is in this repository.
-
-## What is left, in order
-
-1. **Anto approves the two `AI_USAGE.md` entries.** Then write the file.
-2. **Anto does the checklist** in `README.md` by hand, including the failed write.
-3. **Demo practice**, aloud.
-4. **Submit.** Anto makes the repository public or gives reviewers access, then submits the link. One week from 26 December is 2 January 2027.
-
-### The three small tries for Anto
-
-At http://localhost:8001/docs, open the green `POST /api/tickets` and click **Try it out**.
-
-1. Click **Execute** without changing anything. Expect code **201**.
-2. Change the email to `asha@` and execute. Expect **422**.
-3. Put the email back, make the title empty and execute. Expect **422**.
-
-Then continue with a status change, a blank note and the forced history failure. The commands for the failure are in `HANDOFF.md`. Always run `failure_check.disable` afterwards.
-
-## The demo
-
-| Time | What to show |
-|---|---|
-| 5 minutes | Docker setup, pinned versions, In Progress and the categories |
-| 3 minutes | Create a ticket, find it with a filter, resolve it, show the history and one rejected action |
-| 3 minutes | Follow one status change from React through Python to Frappe |
-| 4 minutes | The two AI examples and how they were checked |
-| 10 minutes | Questions |
-
-The brief calls this 20 minutes but the parts add up to 25.
-
-Questions to be ready for:
-
-- **How do status and history stay consistent?** Both are saved in one Frappe transaction. An error cancels both.
-- **Why not Frappe's built-in log?** It records every field change. We need each status change with its own note.
-- **What if two people click at once?** The ticket is locked. The second request sees that the status has changed and is refused.
-- **Can the browser reach Frappe directly?** React only calls the Python API. The Frappe key stays in `backend/.env`.
-- **What if someone changes the status inside Helpdesk?** That bypasses our API, so our history does not show it. The brief asks for changes made through the application.
-
-## Still unknown
-
-- The exact deadline time.
-- Where to send the GitHub link. Look in the assignment document, the application form receipt and email.
-- When the demo will be.
-
-The circular says personal inquiries are not answered, so look for the submission method in the documents first.
-
-The original assignment, circular and email are in Anto's Downloads folder.
+- A status changed directly inside Helpdesk bypasses this application, so it is not added to the history. The assignment asks for changes made through the application.
+- On Windows, `localhost` added about two seconds to each request from Python to Frappe. `FRAPPE_URL` uses `127.0.0.1` for this reason.
+- The `frappe/bench` image has a newer database client that requires TLS. The local database has none, so `init.sh` turns it off for the client.
+- `init.sh` needs LF line endings. `.gitattributes` keeps them on Windows.
+- `docker compose down -v` deletes the tickets. `docker compose stop` keeps them.

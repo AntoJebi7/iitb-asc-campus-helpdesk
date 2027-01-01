@@ -86,7 +86,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m uvicorn app.main:app --port 8001
 ```
 
-On macOS or Linux, use `python3.12 -m venv .venv` and `.venv/bin/python` in place of `.venv\Scripts\python`.
+On macOS or Linux, use `python3.12 -m venv .venv` and `.venv/bin/python` in place of `.venv\Scripts\python`. This project was built and tested on Windows 11. The macOS and Linux commands were not tested.
 
 http://localhost:8001/api/health should answer `{"api":"ok","frappe":"ok"}`.
 
@@ -119,7 +119,7 @@ Installing the `campus_helpdesk` app in `frappe/` sets these up, so nothing need
 - **Categories** are `HD Ticket Type` records: Email, Learning Portal, Login and Accounts, Network and Wi-Fi and Software and Licences. The default types Question, Bug and Incident are disabled.
 - **Campus Ticket History** is a new DocType that holds one row for each status change.
 
-To add In Progress by hand in another Helpdesk, create an `HD Ticket Status` named `In Progress` with the category `Open`.
+To add In Progress by hand in another Helpdesk, create an `HD Ticket Status` named `In Progress` with the category `Open`. These manual steps were not tested, because the app adds the status itself.
 
 ## How status and history stay consistent
 

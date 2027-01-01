@@ -2,9 +2,7 @@
 
 One entry per decision: the question, the options, the choice and Anto's reason.
 
-## Decided
-
-### 1. Which Frappe and Helpdesk versions to run
+## 1. Which Frappe and Helpdesk versions to run
 
 The official Docker script installs whatever is newest that day, so two people can get different code.
 
@@ -16,7 +14,7 @@ Suggested by the AI: A.
 
 **Anto chose A on 26 December 2026.** Reason: Helpdesk and Frappe have matching version-15 branches, so the setup is easier to reproduce than develop.
 
-### 2. How to save the status and its history together
+## 2. How to save the status and its history together
 
 If the status is saved and the history write then fails, the two disagree. The assignment does not allow that.
 
@@ -26,9 +24,9 @@ If the status is saved and the history write then fails, the two disagree. The a
 
 Suggested by the AI: C.
 
-**Anto chose C on 26 December 2026.** Reason: status and history must save together or not at all. The built-in log mixes in other field changes.
+**Anto chose C on 26 December 2026.** Reason: status and history must save together or not at all. The built-in log mixes in other field changes. Anto also discussed the options with a second AI assistant (Claude in chat) before confirming this choice.
 
-### 3. Which Python framework to use for the API
+## 3. Which Python framework to use for the API
 
 - **A. FastAPI:** checks the fields and email format for us and creates a test page at `/docs`.
 - **B. Flask:** small and well known, but the checks are written by hand or need extra packages.
@@ -38,13 +36,9 @@ Suggested by the AI: A.
 
 **Anto chose A on 26 December 2026.** Reason: it checks required fields and email format. Its docs page can also show rejected requests in the demo.
 
-### 4. React interface
+## 4. React interface
 
 - **Layout:** the list and the ticket side by side or separate pages.
 - **Language:** JavaScript has less syntax to explain. TypeScript catches wrong field names early.
 
-**Anto chose TypeScript on 1 January 2027** and asked for the recommended layout, which is the list and the ticket side by side. A status change then shows in both places at once. Reason for TypeScript in Anto's own words: not recorded yet.
-
-## Waiting for Anto
-
-- Approve or correct the two entries for `AI_USAGE.md`.
+**Anto chose TypeScript on 1 January 2027** and asked for the recommended layout, which is the list and the ticket side by side. A status change then shows in both places at once. Reason for TypeScript: Anto already uses it at work with Next.js and NestJS and can read and explain the code.
