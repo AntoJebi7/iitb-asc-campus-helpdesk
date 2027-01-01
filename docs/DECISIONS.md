@@ -41,7 +41,7 @@ Suggested by the AI: A.
 ### 4. React interface
 
 - **Layout:** the list and the ticket side by side or separate pages.
-- **Language:** JavaScript, which has less syntax to explain, or TypeScript, which catches wrong field names early.
+- **Language:** JavaScript has less syntax to explain. TypeScript catches wrong field names early.
 
 **Anto chose TypeScript on 1 January 2027** and asked for the recommended layout, which is the list and the ticket side by side. A status change then shows in both places at once. Reason for TypeScript in Anto's own words: not recorded yet.
 
